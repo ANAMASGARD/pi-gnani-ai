@@ -1,0 +1,77 @@
+{
+  "name": "pi-gnani-ai",
+  "version": "0.1.0",
+  "description": "Gnani AI provider for Pi Coding Agent with Evon v3.5, streaming, reasoning and tool calling support",
+  "type": "module",
+  "license": "MIT",
+  "author": "Gaurav Chaudhary",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-provider",
+    "pi-extension",
+    "gnani",
+    "gnani-ai",
+    "evon",
+    "llm",
+    "coding-agent",
+    "artificial-intelligence",
+    "india"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ANAMASGARD/pi-gnani-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ANAMASGARD/pi-gnani-ai/issues"
+  },
+  "homepage": "https://github.com/ANAMASGARD/pi-gnani-ai#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --exclude '**/*.live.test.ts'",
+    "test:watch": "vitest",
+    "test:live": "vitest run test/provider.live.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.10.0",
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
