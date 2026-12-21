@@ -1,3 +1,5 @@
+![Gnani AI × Pi AI Coding Harness](assets/banner.png)
+
 # Pi Gnani AI
 
 Community-maintained Gnani AI provider for Pi Coding Agent.
