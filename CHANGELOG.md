@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generate WAV and MP3 files with Timbre v2.5 and v3.0 through `gnani_speak`.
 - Initial Gnani AI provider for Pi Coding Agent.
 - Evon v3.5 model registration with OpenAI-compatible completions API.
+- Map Pi thinking levels to Evon reasoning budgets and verify streamed answers and tool calls in live tests.
 - API key authentication via `GNANI_API_KEY` and `/login gnani`.
 - Streaming, reasoning (thinking), and tool calling support.
 - TypeScript sources with compiled ESM output and declaration files.

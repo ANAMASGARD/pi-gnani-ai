@@ -72,9 +72,29 @@ test("missing credentials give login instructions without sending audio", async 
   expect(request).not.toHaveBeenCalled();
 });
 
-test("failed requests and malformed replies do not return private response data", async () => {
-  request.mockResolvedValueOnce(new Response("private content", { status: 429 }));
-  await expect(transcribe()).rejects.toThrow(/^Gnani .*429\). Check your quota or retry later\.$/);
+test.each([
+  [401, "API key"],
+  [403, "permissions"],
+  [429, "quota"]
+] as const)("HTTP %i returns a safe hint", async (status, hint) => {
+  request.mockResolvedValue(new Response("private content", { status }));
+  const result = transcribe();
+  await expect(result).rejects.toThrow(hint);
+  await expect(result).rejects.not.toThrow("private content");
+});
+
+test("Pi cancellation reaches the Gnani request", async () => {
+  const controller = new AbortController();
+  request.mockImplementation(async (_url, init) => {
+    controller.abort();
+    init?.signal?.throwIfAborted();
+    return Response.json({ transcript: "unexpected" });
+  });
+  const result = transcribeTool.execute("id", { path: "sample.wav" }, controller.signal, undefined, context());
+  await expect(result).rejects.toMatchObject({ name: "AbortError" });
+});
+
+test("malformed replies do not become transcripts", async () => {
   request.mockResolvedValueOnce(Response.json({ error: "private content" }));
   await expect(transcribe()).rejects.toThrow("invalid transcription");
 });

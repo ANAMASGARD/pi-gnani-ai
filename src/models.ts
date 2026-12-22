@@ -28,14 +28,14 @@ export function seedModels(
         cacheRead: 0.04301578,
         cacheWrite: 0
       },
-      thinkingLevelMap: {
-        off: "none",
-        minimal: null,
-        low: null,
-        medium: "medium",
-        high: null,
-        xhigh: null,
-        max: null
+      // Evon treats all enabled efforts alike. Budgets give Pi's levels distinct
+      // limits while leaving room for an answer within the 16K output window.
+      thinkingLevelMap: { off: "none" },
+      samplingParamsByThinkingLevel: {
+        minimal: { reasoning_budget: 1024 },
+        low: { reasoning_budget: 2048 },
+        medium: { reasoning_budget: 8192 },
+        high: { reasoning_budget: 12288 }
       },
       compat: {
         thinkingFormat: "openai",

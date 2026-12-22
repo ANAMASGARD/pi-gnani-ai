@@ -1,7 +1,7 @@
 {
   "name": "pi-gnani-ai",
   "version": "0.1.0",
-  "description": "Gnani AI provider for Pi Coding Agent with Evon v3.5, streaming, reasoning and tool calling support",
+  "description": "Gnani AI for Pi Coding Agent with Evon v3.5 chat, Prisma speech recognition and Timbre speech synthesis",
   "type": "module",
   "license": "MIT",
   "author": "Gaurav Chaudhary",
@@ -16,7 +16,9 @@
     "llm",
     "coding-agent",
     "artificial-intelligence",
-    "india"
+    "india",
+    "speech-to-text",
+    "text-to-speech"
   ],
   "repository": {
     "type": "git",
@@ -44,6 +46,7 @@
   "files": [
     "src/",
     "dist/",
+    "assets/banner.png",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -57,11 +60,11 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude '**/*.live.test.ts'",
-    "test:watch": "vitest",
-    "test:live": "vitest run --no-file-parallelism test/*.live.test.ts",
+    "test:watch": "vitest --exclude '**/*.live.test.ts'",
+    "test:live": "vitest run --no-file-parallelism .live.test.ts",
     "check": "npm run typecheck && npm test && npm run build",
     "prepack": "npm run build",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "npm run check && npm run test:live"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",

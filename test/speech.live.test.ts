@@ -7,8 +7,9 @@ import { synthesizeTool } from "../src/synthesize.ts";
 import { transcribeTool } from "../src/transcribe.ts";
 
 const apiKey = process.env.GNANI_API_KEY;
+if (!apiKey) throw new Error("Set GNANI_API_KEY to run the live tests.");
 
-test.skipIf(!apiKey).each(["2.5", "3.0"] as const)(
+test.each(["2.5", "3.0"] as const)(
   "Timbre and Prisma v%s round trip",
   async version => {
     const cwd = await mkdtemp(join(tmpdir(), "gnani-speech-"));

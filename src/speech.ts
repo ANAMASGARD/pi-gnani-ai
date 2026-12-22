@@ -13,6 +13,12 @@ export async function workspacePath(cwd: string, path: string): Promise<string> 
   return target;
 }
 
+const statusHints: Record<number, string> = {
+  401: "Check your Gnani API key.",
+  403: "Check your Gnani account permissions and available credits.",
+  429: "Check your quota or retry later."
+};
+
 export async function speechRequest(
   ctx: ExtensionContext,
   path: string,
@@ -35,10 +41,8 @@ export async function speechRequest(
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   });
   if (!response.ok) {
-    const hint = response.status === 401 ? " Check your Gnani API key."
-      : response.status === 429 ? " Check your quota or retry later."
-      : "";
-    throw new Error(`Gnani ${path} failed (HTTP ${response.status}).${hint}`);
+    const hint = statusHints[response.status];
+    throw new Error(`Gnani ${path} failed (HTTP ${response.status}).${hint ? " " + hint : ""}`);
   }
   return response;
 }
