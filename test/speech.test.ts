@@ -1,8 +1,9 @@
-import { mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { synthesizeTool } from "../src/synthesize.ts";
 import { transcribeTool } from "../src/transcribe.ts";
 
 let cwd: string;
@@ -76,4 +77,51 @@ test("failed requests and malformed replies do not return private response data"
   await expect(transcribe()).rejects.toThrow(/^Gnani .*429\). Check your quota or retry later\.$/);
   request.mockResolvedValueOnce(Response.json({ error: "private content" }));
   await expect(transcribe()).rejects.toThrow("invalid transcription");
+});
+
+function speak(options: Partial<Parameters<typeof synthesizeTool.execute>[1]> = {}) {
+  return synthesizeTool.execute(
+    "id", { text: "Friday", path: "result.wav", ...options }, undefined, undefined, context()
+  );
+}
+
+test.each([
+  ["timbre-v3.0", "Shivani", "wav", "audio/wav"],
+  ["timbre-v2.5", "Kaveri", "mp3", "audio/mpeg"]
+] as const)("synthesizes %s with a matching voice and container", async (model, voice, container, mime) => {
+  const path = "result." + container;
+  const audio = Buffer.from("audio bytes");
+  request.mockResolvedValue(new Response(audio, { headers: { "content-type": mime } }));
+  await speak({ path, model });
+  const [url, init] = request.mock.calls[0];
+  expect(url).toBe("https://api.vachana.ai/api/v1/tts/inference");
+  expect(JSON.parse(String(init?.body))).toEqual({
+    text: "Friday", voice, model, language: "auto",
+    audio_config: { container, sample_rate: 24000 }
+  });
+  expect(await readFile(join(cwd, path))).toEqual(audio);
+});
+
+test("synthesis rejects invalid destinations before making a request", async () => {
+  await expect(speak({ path: "../outside.wav" })).rejects.toThrow("working directory");
+  await expect(speak({ path: "script.js" })).rejects.toThrow(".wav or .mp3");
+  await expect(speak({ path: "sample.wav" })).rejects.toThrow("already exists");
+  await expect(speak({ text: " " })).rejects.toThrow("Enter text");
+  expect(request).not.toHaveBeenCalled();
+});
+
+test("synthesis never overwrites a file created during the request", async () => {
+  const file = join(cwd, "result.wav");
+  request.mockImplementation(async () => {
+    await writeFile(file, "keep me");
+    return new Response("audio", { headers: { "content-type": "audio/wav" } });
+  });
+  await expect(speak()).rejects.toThrow("EEXIST");
+  expect(await readFile(file, "utf8")).toBe("keep me");
+});
+
+test("a non-audio response leaves no file behind", async () => {
+  request.mockResolvedValue(Response.json({ error: "invalid voice" }));
+  await expect(speak()).rejects.toThrow("no usable wav audio");
+  await expect(readFile(join(cwd, "result.wav"))).rejects.toThrow("ENOENT");
 });

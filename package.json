@@ -58,7 +58,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude '**/*.live.test.ts'",
     "test:watch": "vitest",
-    "test:live": "vitest run test/provider.live.test.ts",
+    "test:live": "vitest run --no-file-parallelism test/*.live.test.ts",
     "check": "npm run typecheck && npm test && npm run build",
     "prepack": "npm run build",
     "prepublishOnly": "npm run check"

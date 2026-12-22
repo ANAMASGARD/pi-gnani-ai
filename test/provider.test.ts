@@ -8,6 +8,7 @@ test("Pi registers Gnani AI Evon", () => {
   const registerTool = vi.fn();
   gnani({ registerProvider, registerTool } as never);
   expect(registerTool).toHaveBeenCalledWith(expect.objectContaining({ name: "gnani_transcribe" }));
+  expect(registerTool).toHaveBeenCalledWith(expect.objectContaining({ name: "gnani_speak" }));
 
   expect(registerProvider).toHaveBeenCalledOnce();
 
