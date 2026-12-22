@@ -5,7 +5,9 @@ import gnani from "../src/index.ts";
 test("Pi registers Gnani AI Evon", () => {
   const registerProvider = vi.fn();
 
-  gnani({ registerProvider } as never);
+  const registerTool = vi.fn();
+  gnani({ registerProvider, registerTool } as never);
+  expect(registerTool).toHaveBeenCalledWith(expect.objectContaining({ name: "gnani_transcribe" }));
 
   expect(registerProvider).toHaveBeenCalledOnce();
 

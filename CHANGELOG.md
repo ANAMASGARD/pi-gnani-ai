@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Transcribe short recordings with Prisma v2.5 and v3.0 through `gnani_transcribe`.
 - Initial Gnani AI provider for Pi Coding Agent.
 - Evon v3.5 model registration with OpenAI-compatible completions API.
 - API key authentication via `GNANI_API_KEY` and `/login gnani`.

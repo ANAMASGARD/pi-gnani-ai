@@ -1,3 +1,4 @@
+import { transcribeTool } from "./transcribe.ts";
 import {
   createProvider,
   envApiKeyAuth,
@@ -38,4 +39,5 @@ export function createGnaniProvider():
 
 export default function gnani(pi: ExtensionAPI): void {
   pi.registerProvider(createGnaniProvider());
+  pi.registerTool(transcribeTool);
 }
