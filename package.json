@@ -1,7 +1,7 @@
 {
   "name": "pi-gnani-ai",
-  "version": "0.1.0",
-  "description": "Gnani AI for Pi Coding Agent with Evon v3.5 chat, Prisma speech recognition and Timbre speech synthesis",
+  "version": "0.1.1",
+  "description": "Install in Pi with pi install npm:pi-gnani-ai for Gnani Evon v3.5 chat, Prisma speech recognition and Timbre speech synthesis",
   "type": "module",
   "license": "MIT",
   "author": "Gaurav Chaudhary",

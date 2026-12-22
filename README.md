@@ -2,30 +2,34 @@
 
 # Pi Gnani AI
 
-Use [Gnani Evon v3.5](https://docs.gnani.ai/api/LLM/overview) in [Pi Coding Agent](https://pi.dev) to work on code, transcribe recordings with Prisma, and generate speech with Timbre. This community extension uses one Gnani API key for all three services.
+## Install in Pi
 
-## Install
-
-Use Node.js 22.19 or later and Pi 1.10.0 or later. To try the current source from a local checkout, run these commands in the repository.
+Exit Pi if it’s running. Run this command in your **terminal** with [Pi Coding Agent](https://pi.dev) 1.10.0 or later and Node.js 22.19 or later.
 
 ```sh
-npm ci
-pi -e .
+pi install npm:pi-gnani-ai
 ```
 
-After the npm release, install the extension with `pi install npm:pi-gnani-ai`. Restart Pi to load it.
+**Already ran `npm i pi-gnani-ai`?** The command in npm’s Install box adds a Node.js dependency. Pi needs the command above to register the extension. You can run it right away.
 
-## Sign in and choose a model
+## Sign in and start chatting
 
-1. Create an API key in the [Gnani dashboard](https://app.gnani.ai/voice).
-2. Run `/login gnani` in Pi and enter your key. Alternatively, set `GNANI_API_KEY` in your shell before starting Pi. A saved key takes precedence.
-3. Run `/model` and choose `gnani/evon-v3.5`. Ask Pi to read a file or explain a test failure.
+1. Create an API key in the [Gnani dashboard](https://app.gnani.ai/voice). One key works for Evon, Prisma and Timbre.
+2. In your terminal, run `pi` from the folder where you want to work.
+3. Inside Pi, type `/login gnani` and press Enter. If the provider picker opens, select **Gnani AI** and press Enter.
+4. Paste your key into the **Enter Gnani API key** prompt and press Enter. Keep the key out of chat.
+5. Run `/model gnani/evon-v3.5` to select [Evon v3.5](https://docs.gnani.ai/api/LLM/overview).
+6. Try asking Pi to write a JavaScript function that reverses a string and show an example.
 
-With the extension installed, you can also select the model from the terminal.
+**Gnani missing from the provider list?** Exit Pi and run `pi list` in your terminal. Look for `npm:pi-gnani-ai`. If it’s missing, run the install command above. Start a new Pi session with `pi` and try `/login gnani` again.
+
+## Use Evon from the terminal
+
+You can also set `GNANI_API_KEY` in your shell before starting Pi to skip the login prompt. A saved key takes precedence. Once authenticated, check that Pi lists `evon-v3.5` and send a prompt.
 
 ```sh
 pi --list-models gnani
-pi --model gnani/evon-v3.5 --thinking off "Read README.md and summarize the setup steps."
+pi --model gnani/evon-v3.5 --thinking off "Write a JavaScript function that reverses a string."
 ```
 
 Evon streams text and can call Pi tools. The provider uses a 64K context window and a 16K output limit. [Thinking](https://docs.gnani.ai/api/LLM/thinking) shares that output limit with the answer. Use `/thinking` to turn it off or select a budget.
@@ -65,6 +69,8 @@ Place a short recording in Pi’s working directory and ask Pi to use the tool.
 Evon receives the conversation, tool definitions and tool results, including any file content Pi reads. The speech tools send the selected audio or text to `api.vachana.ai` and return the transcript or output path to the active model. Only use recordings and files you can share with these services.
 
 ## Development
+
+To try this community extension from a source checkout, run `npm ci` and then `pi -e .` in the repository. To run the checks, use the following commands.
 
 ```sh
 npm ci
